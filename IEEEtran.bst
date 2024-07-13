@@ -4,6 +4,7 @@
 %% Version 1.14 (2015/08/26)
 %% 
 %% Copyright (c) 2003-2015 Michael Shell
+%% Copyright (c) 2024 Carsten Andrich
 %% 
 %% Original starting code base and algorithms obtained from the output of
 %% Patrick W. Daly's makebst package as well as from prior versions of
@@ -256,14 +257,17 @@ MACRO {dec} {"Dec."}
 
 ENTRY
   { address
+    archivePrefix
     assignee
     author
     booktitle
     chapter
     day
     dayfiled
+    doi
     edition
     editor
+    eprint
     howpublished
     institution
     intype
@@ -278,6 +282,7 @@ ENTRY
     organization
     pages
     paper
+    primaryClass
     publisher
     school
     series
@@ -1343,6 +1348,33 @@ FUNCTION {format.date.electronic}
 }
 
 
+% digital object identifier (DOI)
+% https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Reference-Guide.pdf#page=6
+% https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Reference-Guide.pdf#page=13
+FUNCTION {format.doi}
+{ doi empty$
+    { "" }
+    { this.to.prev.status
+      this.status.std
+	  "doi: \href{https://doi.org/" doi * "}{" * doi * "}" *
+    }
+  if$
+}
+
+% pre-prints
+% https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Reference-Guide.pdf#page=16
+% FIXME: assumes eprint is always an arXiv number and archivePrefix-field is
+%        always {arXiv}
+FUNCTION {format.eprint}
+{ eprint empty$
+    { "" }
+    { this.to.prev.status
+      this.status.std
+	  "\href{https://arxiv.org/abs/" eprint * "}{arXiv:" * eprint * "} [" * primaryClass * "]" *
+    }
+  if$
+}
+
 
 %% edition/title
 
@@ -1949,6 +1981,7 @@ FUNCTION {article}
   format.number.if.use.for.article output
   format.pages output
   format.date "year" output.warn
+  format.doi output
   format.note output
   format.url output
   fin.entry
@@ -2077,6 +2110,7 @@ FUNCTION {inproceedings}
   if$
   format.paper output
   format.pages output
+  format.doi output
   format.note output
   format.url output
   fin.entry
@@ -2129,6 +2163,7 @@ FUNCTION {misc}
   format.address "address" bibinfo.check output
   format.pages output
   format.date output
+  format.eprint output
   format.note output
   format.url output
   fin.entry
