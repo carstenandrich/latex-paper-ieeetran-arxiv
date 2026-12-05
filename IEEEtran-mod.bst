@@ -1361,16 +1361,23 @@ FUNCTION {format.doi}
   if$
 }
 
-% pre-prints
+% pre-prints (arXiv.org only)
 % https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Reference-Guide.pdf#page=16
-% FIXME: assumes eprint is always an arXiv number and archivePrefix-field is
-%        always {arXiv}
 FUNCTION {format.eprint}
-{ eprint empty$
+{ eprint empty$ archivePrefix empty$ or
     { "" }
-    { this.to.prev.status
-      this.status.std
-	  "\href{https://arxiv.org/abs/" eprint * "}{arXiv:" * eprint * "} [" * primaryClass * "]" *
+    { archivePrefix "arXiv" =
+        { this.to.prev.status
+          this.status.std
+          "\href{https://arxiv.org/abs/" eprint * "}{arXiv:" * eprint * "}" *
+          primaryClass empty$
+            { "" }
+            { " [" primaryClass * "]" * }
+          if$
+          *
+        }
+        { "" }
+      if$
     }
   if$
 }

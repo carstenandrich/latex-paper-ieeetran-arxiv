@@ -1,0 +1,252 @@
+\documentclass[conference,a4paper]{IEEEtran}
+% ensure PDFLaTeX is used by arXiv.org, see: https://arxiv.org/help/submit_tex
+\pdfoutput=1
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage{amsmath,amssymb}
+\usepackage{balance}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{comment}
+% shortcuts: \ac{}, \acp{}, \acs{}, \acl{}, \acf{}, ...
+\usepackage[acronym,shortcuts]{glossaries}
+\glsdisablehyper
+\usepackage{graphicx}
+\usepackage[auto-lang=false]{lipsum}
+\usepackage[cmyk,dvipsnames]{xcolor}
+\usepackage{xurl}
+
+% hyperlinks: \autoref{}, \href{}, \url{}
+% http://mirrors.ctan.org/macros/latex/contrib/hyperref/doc/hyperref-doc.pdf#section.3
+% load and setup hyperref (ABSOLUTELY LAST IMPORT!!!1elf!)
+\usepackage{hyperref}
+\hypersetup{
+    % TODO: add authors and title
+    %pdfauthor={},
+    %pdftitle={},
+    %pdfsubject={},
+    % gray links
+    citebordercolor={.8 .8 .8},
+    linkbordercolor={.8 .8 .8},
+    urlbordercolor={.8 .8 .8},
+    % only underline links (no box that can hide punctuation marks)
+    pdfborderstyle={/S/U/W 1}
+}
+% \autoref{} prefixes
+\renewcommand*{\figureautorefname}{Fig.}
+\renewcommand*{\sectionautorefname}{Sec.}
+\renewcommand*{\subsectionautorefname}{\sectionautorefname}
+\renewcommand*{\subsubsectionautorefname}{\sectionautorefname}
+
+% select packages **AFTER** hyperref
+\usepackage{orcidlink}
+
+% known incompatible packages
+\AtBeginDocument{%
+    \IfPackageLoadedTF{caption}{%
+        \ClassError{IEEEtran}%
+        {Loaded package `caption' breaks IEEEtran formatting}%
+        {Remove caption (and subcaption, which loads it) from the preamble.}%
+    }{}%
+    \IfPackageLoadedTF{subcaption}{%
+        \ClassError{IEEEtran}%
+        {Loaded package `subcaption' breaks IEEEtran formatting}%
+        {Remove subcaption from the preamble.}%
+    }{}%
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%
+% TITLE AND AUTHORS %
+%%%%%%%%%%%%%%%%%%%%%
+
+% paper title
+% Titles are generally capitalized except for words such as a, an, and, as,
+% at, but, by, for, in, nor, of, on, or, the, to and up, which are usually
+% not capitalized unless they are the first or last word of the title.
+% Linebreaks \\ can be used within to get better formatting as desired.
+% Do not put math or special symbols in the title.
+% TODO: adjust pdftitle={...} in \hypersetup above
+\title{Bare Demo of IEEEtran.cls\\ for IEEE Conferences}
+
+% paper authors
+% TODO: adjust pdfauthor={...} in \hypersetup above
+\author{%
+    \IEEEauthorblockN{%
+        John Doe\IEEEauthorrefmark{1}\orcidlink{0000-0000-0000-0000},
+        Jane Doe\IEEEauthorrefmark{2}\orcidlink{0000-0000-0000-0000}
+    }
+    \IEEEauthorblockA{\IEEEauthorrefmark{1}An Institution}
+    \IEEEauthorblockA{\IEEEauthorrefmark{2}Another Institution}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+% IEEE COPYRIGHT NOTICE %
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% IEEE Copyright Notice, see:
+% https://www.ieee.org/publications_standards/publications/rights/rights_policies.html
+% pspb.ieee.org/images/files/PSPB/opsmanual.pdf#page=99
+\begin{comment}
+\makeatletter
+\def\ps@IEEEtitlepagestyle{
+        \def\@oddfoot{\mycopyrightnotice}
+        \def\@evenfoot{}
+}
+\makeatother
+\def\mycopyrightnotice{
+    \begin{minipage}{\textwidth}
+        \centering
+        \scriptsize
+        Copyright~\copyright~2026 IEEE.
+        Personal use of this material is permitted.
+        Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.
+    \end{minipage}
+}
+\end{comment}
+
+
+%%%%%%%%%%%%%%%%%%%%%
+%%% CUSTOM MACROS %%%
+%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ALPHABETICAL LIST OF ACRONYMS %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% TODO: move to separate file if this gets too long
+\newacronym{awgn}{AWGN}{additive white Gaussian noise}
+\newacronym{dnn}{DNN}{deep neural network}
+\newacronym{fft}{FFT}{fast Fourier transform}
+\newacronym{rx}{Rx}{receiver}
+\newacronym{snr}{SNR}{signal-to-noise ratio}
+\newacronym{tx}{Tx}{transmitter}
+\newacronym{vna}{VNA}{vector network analyzer}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THE DOCUMENT STARTS HERE %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\maketitle
+
+% IEEE style: define acronyms in the abstract, and again on first use in the
+% main text (see \glsresetall below)
+\begin{abstract}
+This template demonstrates the basics of an IEEE paper: acronyms,
+citations, cross-references, equations, figures, and tables.
+The \ac{snr} and the \ac{fft} serve as running examples.
+\lipsum[1][1-3]
+\end{abstract}
+
+% choose suitable keywords from the IEEE Taxonomy/Thesaurus
+% https://www.ieee.org/publications/services/thesaurus-thank-you
+\begin{IEEEkeywords}
+Lorem, ipsum, dolor, sit, amet, consectetur.
+\end{IEEEkeywords}
+
+% forget acronym usage in the abstract, so they are defined again in the text
+\glsresetall
+
+
+\section{Introduction}
+\label{sec:introduction}
+
+% \ac{}: long form with short form in parentheses on first use, short form after
+Since Shannon's seminal work~\cite{shannon1948}, the \ac{snr} has been the key figure of merit of communication systems. Every \ac{snr} gain translates into a higher data rate or a longer range.
+\lipsum[2][1-4]
+
+% multiple citations are sorted and compressed by the cite package: [2]--[4]
+The \ac{fft}~\cite{cooley1965} made spectral analysis practical and is covered by every textbook on signal processing~\cite{oppenheim2010}. Fundamentals are best cited together~\cite{shannon1948,cooley1965,oppenheim2010}.
+
+% \acp{}: plural; \Acp{}: plural at the start of a sentence
+\Acp{dnn} are now applied to most problems in the field. Successful \acp{dnn} include residual networks~\cite{he2016} and transformers~\cite{vaswani2017}.
+The \ac{snr} also limits the range of radio sensing systems.
+\lipsum[3][1-3]
+
+% \autoref{}: reference with name prefix, e.g., "Sec. II", "Fig. 1", "Table I"
+The remainder of this paper is organized as follows: \autoref{sec:model} introduces the system model, \autoref{sec:results} presents results, and \autoref{sec:conclusions} concludes the paper.
+
+
+% avoid \ac{} in headings; use \acs{} (short form) or plain text instead
+\section{System Model}
+\label{sec:model}
+
+% \acl{}: long form only; \acs{}: short form only
+We assume an \ac{awgn} channel with bandwidth~$B$ and \acs{snr}~$\gamma$.
+Its capacity is~\cite{shannon1948}
+\begin{equation}
+    C = B \log_2(1 + \gamma) .
+    \label{eq:capacity}
+\end{equation}
+% \eqref{}: reference equations as "(1)"
+According to~\eqref{eq:capacity}, doubling the bandwidth doubles the capacity, whereas doubling the \acs{snr} adds at most $B$~bit/s.
+The \acl{fft} computes the spectrum of $N$~samples with $\mathcal{O}(N \log N)$ operations~\cite{oppenheim2010}.
+\lipsum[4][1-4]
+
+
+\section{Results}
+\label{sec:results}
+
+\autoref{fig:example} shows an example figure and \autoref{tab:formats} lists the binary floating-point formats of IEEE~754~\cite{ieee754}.
+\lipsum[5][1-4]
+
+% figures: caption below, \label after \caption
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{example-image}
+    \caption{An example figure spanning the width of one column.}
+    \label{fig:example}
+\end{figure}
+
+% tables: caption above, booktabs rules (no vertical lines)
+\begin{table}[t]
+    \caption{Binary Floating-Point Formats of IEEE 754~\cite{ieee754}}
+    \label{tab:formats}
+    \centering
+    \begin{tabular}{lrrr}
+        \toprule
+        Format   & Bits & Significand bits & Exponent bits \\
+        \midrule
+        binary16 & 16   & 11               & 5             \\
+        binary32 & 32   & 24               & 8             \\
+        binary64 & 64   & 53               & 11            \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% \acsp{}, \aclp{}: plural short or long form only
+Consecutive citations are separated by commas, e.g., the two \acsp{dnn}~\cite{he2016,vaswani2017}.
+\lipsum[6][1-5]
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+% \acf{}: full form, regardless of previous use
+We revisited the \acf{snr} and the \ac{fft}. \lipsum[7][1-4]
+
+\section*{Acknowledgments}
+\lipsum[8][1-2]
+
+
+%%%%%%%%%%%%%%%%
+% BIBLIOGRAPHY %
+%%%%%%%%%%%%%%%%
+
+% automatically balance both columns on last page; if automatic balancing fails
+% remove \balance and use \IEEEtriggeratref{<ref to break at>} instead
+\balance
+\bibliographystyle{IEEEtran-mod}
+\bibliography{paper}
+
+\end{document}

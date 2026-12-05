@@ -1,0 +1,22 @@
+# build directory (symlink on Linux, directory on Windows)
+build
+build/
+
+# submission archives
+arxiv.zip
+ieee.zip
+
+# LaTeX auxiliary files, in case of manual builds in the source directory
+/paper.aux
+/paper.bbl
+/paper.blg
+/paper.fls
+/paper.log
+/paper.out
+/paper.synctex.gz
+/paper.toc
+
+# temporary and backup files
+*~
+*.bak
+*.tmp
